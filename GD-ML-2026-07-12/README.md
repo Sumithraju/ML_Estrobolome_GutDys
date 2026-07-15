@@ -54,14 +54,28 @@ for its own prerequisites up front and tells you exactly what's missing rather t
 failing partway through. See `Dockerfile` and `docker-run.sh` for exactly what each
 command does under the hood.
 
-## ⚠️ Data honesty
-Real subtype-labelled taxa could not be downloaded here (MGnify/GMrepo are blocked
-by the sandbox proxy; existing data lacks BMI/insulin labels). So the pipeline
-**generates a literature-parameterised simulation**: per-class taxa means come
-from 2024–2026 reviews (see `../gutdys-ML-2026-07-11/results/reports/LITERATURE_gut_dysbiosis_taxa.md`),
-with realistic noise + missingness. It is a modelling demo, **not real patient
-data**. Swap in a real `samples × taxa` CSV to make it real (fetch scripts in
-`../gutdys-ML-2026-07-11/real_data/`).
+## Real NCBI datasets
+
+Three public SRA/NCBI BioProjects are used for real 16S data (see
+`../collected_dataset/01_real_16S_collected/`):
+
+- **PRJNA1145097** (Kommagani lab, endometriosis stool study, 50 runs) — fully
+  processed: FASTQ → QIIME2/DADA2 → SILVA 138 taxonomy → `PRJNA1145097_real_taxa_labeled.csv`
+  (31 Control / 19 Endometriosis). This is the data behind the "REAL DATA" branch
+  of `gd_ml_pipeline.py`. Case/control labels came from the study's own H/E
+  sample-naming convention (worth a final check against the source publication).
+- **PRJNA424567** (Endometriosis vs Control, vaginal + rectal, 162 runs) — has
+  an official `Host_disease` metadata field (no label inference needed). Process
+  it with `bash GD-ML-2026-07-12/docker-run.sh qiime424567` (see **Run with Docker**).
+- **SRP077213** (Lindheim, PCOS vs Control, stool, 88 runs) — accession list
+  collected, not yet processed.
+
+## Data honesty
+The 5-class (Healthy/Endo/PCOS-Lean/Obese/IR) and pooled 3-class results below are
+built from a **literature-parameterised simulation** (per-class taxa means from
+2024–2026 reviews, with added noise) — a modelling demo, not real patient data.
+The **REAL DATA** branch (PRJNA1145097 above) is the one built from actual
+sequenced samples.
 
 ## Result (best model)
 - **Logistic Regression (One-vs-One)** — test accuracy **0.905**, F1-macro **0.898**,
