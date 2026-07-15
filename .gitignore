@@ -1,0 +1,37 @@
+# Allowlist approach: exclude everything, then re-include only the pieces
+# meant for this repo (GD-ML-2026-07-12 in full, plus collected_dataset's
+# scripts/metadata/accession-lists -- NOT its huge FASTQ/QIIME2/SILVA files).
+
+*
+
+!GD-ML-2026-07-12/
+!GD-ML-2026-07-12/**
+
+!collected_dataset/
+!collected_dataset/01_real_16S_collected
+!collected_dataset/01_real_16S_collected/**
+!collected_dataset/04_processing_scripts
+!collected_dataset/04_processing_scripts/*.sh
+!collected_dataset/04_processing_scripts/*.py
+!collected_dataset/04_processing_scripts/*.txt
+!collected_dataset/catalogue
+!collected_dataset/catalogue/**
+!collected_dataset/DATA_DICTIONARY.md
+!collected_dataset/README.md
+
+!.dockerignore
+!.gitignore
+!README.md
+
+# belt-and-suspenders: re-exclude known-huge/generated items even under the
+# allowlisted folders above, in case they ever land there
+GD-ML-2026-07-12/results/**/*.joblib
+collected_dataset/04_processing_scripts/*.qza
+collected_dataset/04_processing_scripts/qiime_out_*/
+collected_dataset/04_processing_scripts/picrust2_out_*/
+collected_dataset/04_processing_scripts/__pycache__/
+collected_dataset/fastq_*/
+collected_dataset/*.zip
+**/__pycache__/
+**/*.pyc
+**/.DS_Store

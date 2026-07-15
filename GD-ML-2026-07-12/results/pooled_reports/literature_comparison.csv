@@ -1,0 +1,10 @@
+taxon,literature_expected_highest_in,model_found_highest_in,matches_literature
+Firmicutes,Healthy,Control,True
+Lactobacillus,Healthy,Control,True
+Faecalibacterium,Healthy,Control,True
+Bifidobacterium,Healthy,Control,True
+shannon_diversity,Healthy,Control,True
+Proteobacteria,Endometriosis,PCOS,False
+Bacteroides,Endometriosis,Endometriosis,True
+beta_glucuronidase,Endometriosis,Endometriosis,True
+Bacteroidetes,PCOS_InsulinResistant,Endometriosis,False

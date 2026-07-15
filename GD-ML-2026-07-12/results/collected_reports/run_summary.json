@@ -1,0 +1,63 @@
+{
+  "data_note": "SYNTHETIC/DEMO pooled data (Control/Endometriosis/PCOS), NOT real 16S-derived taxa \u2014 derived from a harmonised placeholder (see 2026-07-06_MROP_work/README.md and collected_dataset/DATA_DICTIONARY.md). Real accessions (01_real_16S_collected/) still need FASTQ + QIIME2/DADA2 processing to produce real taxa tables.",
+  "classes": [
+    "Control",
+    "Endometriosis",
+    "PCOS"
+  ],
+  "n_samples": 720,
+  "best_model": {
+    "name": "LogisticRegression",
+    "strategy": "ovo",
+    "tuned_params": {
+      "clf__estimator__C": 10.0
+    },
+    "tuned_cv_f1": 0.8328,
+    "screen_cv_f1": 0.7882,
+    "overfit_gap": 0.0146
+  },
+  "test_metrics": {
+    "accuracy": 0.8611,
+    "balanced_accuracy": 0.7976,
+    "f1_macro": 0.8036,
+    "f1_weighted": 0.8519
+  },
+  "per_class_report": {
+    "Control": {
+      "precision": 0.9041095890410958,
+      "recall": 0.9565217391304348,
+      "f1-score": 0.9295774647887324,
+      "support": 69.0
+    },
+    "Endometriosis": {
+      "precision": 0.7,
+      "recall": 0.5,
+      "f1-score": 0.5833333333333334,
+      "support": 28.0
+    },
+    "PCOS": {
+      "precision": 0.8627450980392157,
+      "recall": 0.9361702127659575,
+      "f1-score": 0.8979591836734694,
+      "support": 47.0
+    },
+    "accuracy": 0.8611111111111112,
+    "macro avg": {
+      "precision": 0.8222848956934371,
+      "recall": 0.797563983965464,
+      "f1-score": 0.8036233272651784,
+      "support": 144.0
+    },
+    "weighted avg": {
+      "precision": 0.850920703136658,
+      "recall": 0.8611111111111112,
+      "f1-score": 0.851932361363951,
+      "support": 144.0
+    }
+  },
+  "roc_auc_ovr": {
+    "Control": 0.961,
+    "Endometriosis": 0.789,
+    "PCOS": 0.962
+  }
+}

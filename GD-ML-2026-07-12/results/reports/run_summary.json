@@ -1,0 +1,94 @@
+{
+  "data_note": "literature-parameterised SIMULATION (not real patient data)",
+  "classes": [
+    "Healthy",
+    "Endometriosis",
+    "PCOS_Lean",
+    "PCOS_Obese",
+    "PCOS_InsulinResistant"
+  ],
+  "n_samples": 1000,
+  "best_model": {
+    "name": "LogisticRegression",
+    "strategy": "ovo",
+    "tuned_params": {
+      "clf__estimator__C": 1.0
+    },
+    "tuned_cv_f1": 0.9144,
+    "screen_cv_f1": 0.9144,
+    "overfit_gap": 0.03
+  },
+  "test_metrics": {
+    "accuracy": 0.905,
+    "balanced_accuracy": 0.9008,
+    "f1_macro": 0.8983,
+    "f1_weighted": 0.9056
+  },
+  "per_class_report": {
+    "Healthy": {
+      "precision": 1.0,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9830508474576272,
+      "support": 60.0
+    },
+    "Endometriosis": {
+      "precision": 0.9411764705882353,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.9142857142857143,
+      "support": 36.0
+    },
+    "PCOS_Lean": {
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1-score": 0.967741935483871,
+      "support": 30.0
+    },
+    "PCOS_Obese": {
+      "precision": 0.8048780487804879,
+      "recall": 0.825,
+      "f1-score": 0.8148148148148148,
+      "support": 40.0
+    },
+    "PCOS_InsulinResistant": {
+      "precision": 0.8,
+      "recall": 0.8235294117647058,
+      "f1-score": 0.8115942028985508,
+      "support": 34.0
+    },
+    "accuracy": 0.905,
+    "macro avg": {
+      "precision": 0.8967109038737446,
+      "recall": 0.9008169934640522,
+      "f1-score": 0.8982975029881157,
+      "support": 200.0
+    },
+    "weighted avg": {
+      "precision": 0.9070123744619798,
+      "recall": 0.905,
+      "f1-score": 0.9055819505870139,
+      "support": 200.0
+    }
+  },
+  "roc_auc_ovr": {
+    "Healthy": 0.999,
+    "Endometriosis": 0.991,
+    "PCOS_Lean": 0.989,
+    "PCOS_Obese": 0.96,
+    "PCOS_InsulinResistant": 0.975
+  },
+  "taxa_highest_in": {
+    "Firmicutes": "Healthy",
+    "Bacteroidetes": "PCOS_InsulinResistant",
+    "Proteobacteria": "Endometriosis",
+    "Bacteroides": "Endometriosis",
+    "Prevotella": "PCOS_Lean",
+    "Lactobacillus": "Healthy",
+    "Faecalibacterium": "Healthy",
+    "Bifidobacterium": "Healthy",
+    "Ruminococcus_gnavus": "PCOS_InsulinResistant",
+    "Akkermansia": "Healthy",
+    "Escherichia_coli": "Endometriosis",
+    "beta_glucuronidase": "Endometriosis",
+    "shannon_diversity": "Healthy"
+  }
+}

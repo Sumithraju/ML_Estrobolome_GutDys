@@ -1,0 +1,27 @@
+Category,Dataset / Accession,Disease,Sample type,Assay / Data type,Samples,Real / Synthetic,In your folder,Next step,Link
+USE - real 16S,PRJNA1145097,Endometriosis,Stool,16S amplicon,50,REAL,Yes (metadata+acc list),Download FASTQ -> QIIME2/DADA2 -> taxa table,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA1145097
+USE - real 16S,PRJNA424567,Endometriosis vs Control,Vaginal + rectal,16S amplicon,162,REAL,Yes (metadata+acc list),Download FASTQ -> QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA424567
+USE - real 16S,SRP077213 (Lindheim),PCOS vs Control,Stool,16S amplicon,~43,REAL,Yes (ENA filereport),Download FASTQ (script ready) -> QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/sra/?term=SRP077213
+USE - real 16S,PRJNA722289,Endometriosis,Fecal + vaginal,16S amplicon,~182,REAL,No - download,From Medicina 2025 meta-analysis; verify on SRA,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA722289
+USE - PCOS pool,PRJNA326866,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA326866
+USE - PCOS pool,PRJEB22972,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ebi.ac.uk/ena/browser/view/PRJEB22972
+USE - PCOS pool,PRJNA866344,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA866344
+USE - PCOS pool,PRJNA934689,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA934689
+USE - PCOS pool,PRJNA779930,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA779930
+USE - PCOS pool,PRJNA899143,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA899143
+USE - PCOS pool,PRJNA786067,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA786067
+USE - PCOS pool,PRJNA760247,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA760247
+USE - PCOS pool,PRJNA737206,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA737206
+USE - PCOS pool,PRJNA622999,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA622999
+USE - PCOS pool,PRJNA694729,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA694729
+USE - PCOS pool,PRJNA634229,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA634229
+USE - PCOS pool,PRJNA341567,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA341567
+USE - PCOS pool,PRJNA981428,PCOS,Stool,16S amplicon,-,REAL,No - download,QIIME2/DADA2,https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA981428
+USE - curated tables,GMrepo v3 (PCOS D011085 / Endo D004715),PCOS & Endometriosis,Stool,16S/shotgun abundance,many,REAL,No - export,Browser export -> gmrepo_adapter.py -> pipeline,https://gmrepo.humangut.info
+TEST ONLY - synthetic,pooled_1345_samples_harmonised.csv,PCOS/Endo/Control,mixed,harmonised taxa,1320,SYNTHETIC,Yes,Pipeline testing only - NOT real biology,local
+TEST ONLY - synthetic,microbiome_abundance_synthetic(.v2).csv,mixed,stool,synthetic taxa,-,SYNTHETIC,Yes,Pipeline testing only,local
+TEST ONLY - synthetic,pcos_endo_datasets/**/*_synthetic.csv (D1-D5),mixed,mixed,synthetic,-,SYNTHETIC,Yes,Pipeline testing only,local
+EXCLUDE - wrong type,GDS4987 / GSE48301,PCOS,Endometrial tissue,Human gene-expression microarray,-,REAL but off-objective,Yes,"Human RNA, no bacteria - not for estrobolome",https://www.ncbi.nlm.nih.gov/gds/?term=GDS4987
+EXCLUDE - wrong type,structured_endometriosis_data.csv,Endometriosis,-,Clinical symptoms table,10000,off-objective,Yes,No taxa - symptom classifier only,local
+EXCLUDE - wrong type,PCOS_infertility.csv (Kaggle),PCOS,-,Hormone/clinical,541,off-objective,Yes,No taxa - clinical covariates only,local
+EXCLUDE - wrong type,EGAD00001004964 (EGA),Endometriosis,Tissue,Whole-exome (WES) BAM,50,REAL but off-objective,No,"Human exome, no bacteria - do NOT use",https://ega-archive.org/datasets/EGAD00001004964

@@ -1,0 +1,39 @@
+# Allowlist approach: exclude everything, then re-include only what the
+# Dockerfile actually COPYs. This keeps the build context small even though
+# this folder has ~2.5GB of FASTQ/QIIME2 intermediates and unrelated sibling
+# project folders (gutdys-ML-2026-07-11/, dataset_list/, eda_graphs/, etc.)
+# sitting right next to what we need.
+
+*
+
+!GD-ML-2026-07-12/
+!GD-ML-2026-07-12/src
+!GD-ML-2026-07-12/src/**
+!GD-ML-2026-07-12/data
+!GD-ML-2026-07-12/data/**
+!GD-ML-2026-07-12/README.md
+
+!collected_dataset/
+!collected_dataset/01_real_16S_collected
+!collected_dataset/01_real_16S_collected/**
+!collected_dataset/02_harmonised_pooled_DEMO
+!collected_dataset/02_harmonised_pooled_DEMO/**
+!collected_dataset/03_processed_derived
+!collected_dataset/03_processed_derived/**
+!collected_dataset/04_processing_scripts
+!collected_dataset/04_processing_scripts/*.sh
+!collected_dataset/04_processing_scripts/*.py
+!collected_dataset/04_processing_scripts/*.txt
+!collected_dataset/DATA_DICTIONARY.md
+!collected_dataset/README.md
+
+# explicitly re-exclude known huge/generated items even under the allowlisted
+# folders above, in case they ever land there (belt and suspenders)
+collected_dataset/04_processing_scripts/*.qza
+collected_dataset/04_processing_scripts/qiime_out_*/
+collected_dataset/04_processing_scripts/__pycache__/
+collected_dataset/fastq_*/
+collected_dataset/*.zip
+GD-ML-2026-07-12/results/
+**/__pycache__/
+**/*.pyc
